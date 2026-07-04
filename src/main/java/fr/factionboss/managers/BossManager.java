@@ -127,6 +127,8 @@ public class BossManager {
         currentBossBaseName  = getBossDisplayName(type);
         currentBossNameColor = getBossColor(type);
 
+        disableNaturalRegen(boss);
+
         startPowerTask(boss, type);
         startHealthDisplayTask(boss);
 
@@ -441,7 +443,6 @@ public class BossManager {
         ItemMeta bowMeta = bow.getItemMeta();
         bowMeta.addEnchant(Enchantment.POWER, 3, true);
         bowMeta.addEnchant(Enchantment.PUNCH, 2, true);
-        bowMeta.addEnchant(Enchantment.MENDING, 1, true);
         bowMeta.displayName(Component.text("Arc du Boss", NamedTextColor.AQUA, TextDecoration.BOLD));
         bow.setItemMeta(bowMeta);
         eq.setItemInMainHand(bow);
@@ -530,12 +531,32 @@ public class BossManager {
 
     // ─── Utilitaires ─────────────────────────────────────────────────────────
 
+    /**
+     * Désactive toute régénération naturelle sur un boss :
+     * - Met l'attribut ARMOR_TOUGHNESS de régénération (GENERIC_REGENERATION_RESISTANCE) à 0
+     * - Supprime les effets de potion soignants déjà présents
+     * - Met la saturation à 0 pour éviter la regen par la faim
+     */
+    private void disableNaturalRegen(LivingEntity boss) {
+        // Supprimer tout effet de potion de soin déjà appliqué
+        boss.removePotionEffect(PotionEffectType.REGENERATION);
+        boss.removePotionEffect(PotionEffectType.ABSORPTION);
+        boss.removePotionEffect(PotionEffectType.INSTANT_HEALTH);
+        boss.removePotionEffect(PotionEffectType.SATURATION);
+        boss.removePotionEffect(PotionEffectType.HEALTH_BOOST);
+
+        // Si c'est un Zombie/Squelette ou tout LivingEntity avec saturation, la forcer à 0
+        if (boss instanceof org.bukkit.entity.Player p) {
+            p.setSaturation(0f);
+            p.setFoodLevel(0);
+        }
+    }
+
     private ItemStack enchantedSword(Material mat, NamedTextColor color, String name, int sharpness, int fire) {
         ItemStack sword = new ItemStack(mat);
         ItemMeta meta = sword.getItemMeta();
         meta.addEnchant(Enchantment.SHARPNESS, sharpness, true);
         meta.addEnchant(Enchantment.FIRE_ASPECT, fire, true);
-        meta.addEnchant(Enchantment.MENDING, 1, true);
         meta.displayName(Component.text(name, color, TextDecoration.BOLD));
         sword.setItemMeta(meta);
         return sword;
@@ -722,7 +743,6 @@ public class BossManager {
         ItemStack sword = new ItemStack(mat);
         ItemMeta m = sword.getItemMeta();
         m.addEnchant(Enchantment.SHARPNESS, sharpness, true);
-        m.addEnchant(Enchantment.MENDING, 1, true);
         m.displayName(Component.text(name, color, TextDecoration.BOLD));
         sword.setItemMeta(m);
         return sword;

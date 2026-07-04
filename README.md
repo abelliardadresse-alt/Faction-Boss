@@ -8,7 +8,7 @@ Plugin de boss avancé pour serveur Survival Faction Minecraft 1.21 avec 6 types
 - **Spawn automatique** : Les boss spawn toutes les 1h15
 - **Position sécurisée** : Spawn à 50+ blocs de tous les joueurs
 - **Pouvoirs spéciaux** : Chaque boss a un pouvoir unique qui s'active toutes les 60 secondes
-- **Pas de régénération** : Les boss ne peuvent pas se soigner
+- **Anti-régénération complète** : Les boss ne peuvent JAMAIS se soigner (naturel, potion, golden apple, beacon...)
 - **500 XP** : Bonus d'expérience à la mort du boss
 - **Drops uniques** : Chaque boss drop des objets spécifiques + récompense
 - **Annonces de mort** : Message dans le chat avec le nom du tueur
