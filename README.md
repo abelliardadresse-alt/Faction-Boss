@@ -1,6 +1,6 @@
-# FactionBoss - Minecraft 1.21 Boss Plugin
+# FactionBoss - Minecraft 1.21 Boss Plugin v1.0.1
 
-Plugin de boss avancé pour serveur Survival Faction Minecraft 1.21 avec 6 types de boss uniques, pouvoirs spéciaux et système de regen désactivée.
+Plugin de boss avancé pour serveur Survival Faction Minecraft 1.21 avec 6 types de boss uniques, pouvoirs spéciaux et anti-régénération complète.
 
 ## Fonctionnalités
 
